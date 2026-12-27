@@ -10,7 +10,7 @@ describe('Stock API Tests', () => {
             .send({ quantity: 100, sold: 30 });
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.remainingStock).toBe(999);
+        expect(response.body.remainingStock).toBe(70);
     });
 
     test('Invalid stock calculation', async () => {
