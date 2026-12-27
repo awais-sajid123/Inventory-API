@@ -1,11 +1,15 @@
 
 const express = require('express');
+const client = require('prom-client');
 
 const app = express();
 const PORT = 3000;
+// Enable default Prometheus metrics
+client.collectDefaultMetrics();
 
 // Middleware to parse JSON requests
 app.use(express.json());
+
 
 // GET Health Check Endpoint
 app.get('/health', (req, res) => {
@@ -13,6 +17,16 @@ app.get('/health', (req, res) => {
         status: 'success',
         message: 'Inventory API is running'
     });
+});
+
+// GET Prometheus Metrics Endpoint
+app.get('/metrics', async (req, res) => {
+    try {
+        res.set('Content-Type', client.register.contentType);
+        res.end(await client.register.metrics());
+    } catch (error) {
+        res.status(500).end(error.message);
+    }
 });
 
 app.post('/stock', (req, res) => {
